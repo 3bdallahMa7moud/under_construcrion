@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Our website is under construction. We'll be launching soon. Contact us for more information.">
+    <meta name="keywords" content="under construction, coming soon, website launch">
+    <meta name="author" content="Your Company Name">
+    <meta name="theme-color" content="#f8f9fb">
+    <meta property="og:title" content="Under Construction">
+    <meta property="og:description" content="Our website is under construction. We'll be launching soon.">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect fill='%2366a3e0' width='32' height='32'/><text x='50%' y='50%' font-size='18' font-weight='bold' fill='white' text-anchor='middle' dy='.3em'>C</text></svg>">
+    
+    <title>Under Construction - Your Company</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Updated color palette for eye comfort - warm, soft tones */
+            --color-primary: #66a3e0;
+            --color-primary-dark: #5090cc;
+            --color-accent: #f5a962;
+            --color-bg-main: #f8f9fb;
+            --color-bg-secondary: #ffffff;
+            --color-text-primary: #2c3e50;
+            --color-text-secondary: #7f8c8d;
+            --color-border: #e8eef5;
+            --color-success: #5dbe8f;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--color-bg-main);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Language Toggle */
+        .language-toggle {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 1000;
+            display: flex;
+            gap: 0.5rem;
+            background-color: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 0.5rem;
+            padding: 0.25rem;
+            box-shadow: 0 2px 8px rgba(44, 62, 80, 0.08);
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1rem;
+            background: none;
+            border: none;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-radius: 0.375rem;
+        }
+
+        .lang-btn.active {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .lang-btn:hover {
+            color: var(--color-primary);
+        }
+
+        /* Main Container */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background Gradient Animation */
+        .bg-gradient {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: linear-gradient(135deg, rgba(102, 163, 224, 0.03) 0%, rgba(245, 169, 98, 0.02) 100%);
+            pointer-events: none;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Logo */
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            border-radius: 1rem;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 16px rgba(102, 163, 224, 0.15);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Logo can be an image too */
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 1rem;
+        }
+
+        /* Main Heading */
+        .main-heading {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            color: var(--color-text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .main-heading.arabic {
+            font-size: 3rem;
+        }
+
+        /* Subheading */
+        .subheading {
+            font-size: 1.25rem;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+            max-width: 500px;
+            font-weight: 600;
+        }
+
+        /* Accent Line */
+        .accent-line {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            margin: 0 auto 2rem;
+            border-radius: 2px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background-color: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(44, 62, 80, 0.06);
+        }
+
+        .contact-section:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 8px 24px rgba(102, 163, 224, 0.12);
+        }
+
+        .contact-label {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .contact-email {
+            font-size: 1.25rem;
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-email:hover {
+            color: var(--color-accent);
+        }
+
+        /* Button */
+        .cta-button {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.875rem 2rem;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(102, 163, 224, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 163, 224, 0.3);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+            text-align: center;
+            color: var(--color-text-secondary);
+            font-size: 0.875rem;
+            border-top: 1px solid var(--color-border);
+            margin-top: 4rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-heading {
+                font-size: 2.5rem;
+            }
+
+            .main-heading.arabic {
+                font-size: 2rem;
+            }
+
+            .subheading {
+                font-size: 1rem;
+            }
+
+            .contact-section {
+                margin-top: 2rem;
+                padding: 1.5rem;
+            }
+
+            .language-toggle {
+                top: 1rem;
+                right: 1rem;
+            }
+
+            .container {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-heading {
+                font-size: 2rem;
+            }
+
+            .main-heading.arabic {
+                font-size: 1.75rem;
+            }
+
+            .logo {
+                width: 70px;
+                height: 70px;
+            }
+
+            .cta-button {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .contact-email {
+                font-size: 1rem;
+            }
+        }
+
+        /* RTL Support */
+        [dir="rtl"] {
+            text-align: right;
+        }
+
+        [dir="rtl"] .language-toggle {
+            right: auto;
+            left: 1.5rem;
+        }
+
+        [dir="rtl"] .accent-line {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Hidden content for inactive language */
+        [lang="ar"] {
+            display: none;
+        }
+
+        [lang="ar"].active {
+            display: block;
+        }
+
+        [lang="en"] {
+            display: block;
+        }
+
+        [lang="en"].active {
+            display: block;
+        }
+
+        [lang="en"].hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+        <button class="lang-btn active" data-lang="en" title="English">EN</button>
+        <button class="lang-btn" data-lang="ar" title="العربية">AR</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="bg-gradient"></div>
+        
+        <div class="content">
+            <!-- Logo -->
+            <div class="logo">
+                <!-- Replace with your company logo -->
+                <!-- <img src="path/to/your-logo.svg" alt="Company Logo"> -->
+                <!-- Or use text/emoji -->
+                🚀
+            </div>
+
+            <!-- Accent Line -->
+            <div class="accent-line"></div>
+
+            <!-- Main Content - English -->
+            <div lang="en" class="active">
+                <h1 class="main-heading">Coming Soon</h1>
+                <p class="subheading">Under Construction</p>
+                <p style="color: var(--color-text-secondary); margin-bottom: 2rem;">
+                    We're working hard to bring you something amazing. Stay tuned for updates!
+                </p>
+            </div>
+
+            <!-- Main Content - Arabic -->
+            <div lang="ar" dir="rtl" style="display: none;">
+                <h1 class="main-heading arabic">قريباً</h1>
+                <p class="subheading">تحت الإنشاء</p>
+                <p style="color: var(--color-text-secondary); margin-bottom: 2rem;">
+                    نحن نعمل بجد لإحضار شيء مذهل لك. ترقب التحديثات!
+                </p>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="contact-section">
+                <span class="contact-label" data-en="Get in Touch" data-ar="تواصل معنا">Get in Touch</span>
+                <a href="mailto:hello@yourcompany.com" class="contact-email">
+                    hello@yourcompany.com
+                </a>
+            </div>
+
+            <!-- CTA Button -->
+            <button class="cta-button" onclick="handleNotify()" data-en="Notify Me" data-ar="أخبرني">
+                Notify Me
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p data-en="© 2025 Your Company Name. All rights reserved." data-ar="© 2025 اسم شركتك. جميع الحقوق محفوظة.">
+            © 2025 Your Company Name. All rights reserved.
+        </p>
+    </footer>
+
+    <script>
+        // Language Toggle Functionality
+        const languageButtons = document.querySelectorAll('.lang-btn');
+        const htmlElement = document.documentElement;
+        let currentLanguage = 'en';
+
+        // Initialize language from localStorage or user preference
+        function initializeLanguage() {
+            const savedLanguage = localStorage.getItem('preferred-language') || 'en';
+            setLanguage(savedLanguage);
+        }
+
+        // Set language
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('preferred-language', lang);
+
+            // Update HTML dir and lang attributes
+            htmlElement.setAttribute('lang', lang);
+            if (lang === 'ar') {
+                htmlElement.setAttribute('dir', 'rtl');
+            } else {
+                htmlElement.removeAttribute('dir');
+            }
+
+            // Update active button
+            languageButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Show/hide content
+            updateContentVisibility(lang);
+        }
+
+        // Update visible content based on language
+        function updateContentVisibility(lang) {
+            const englishContent = document.querySelector('[lang="en"]');
+            const arabicContent = document.querySelector('[lang="ar"]');
+
+            if (lang === 'ar') {
+                englishContent.style.display = 'none';
+                arabicContent.style.display = 'block';
+                updateButtonText('ar');
+            } else {
+                englishContent.style.display = 'block';
+                arabicContent.style.display = 'none';
+                updateButtonText('en');
+            }
+        }
+
+        // Update button text based on language
+        function updateButtonText(lang) {
+            const button = document.querySelector('.cta-button');
+            const contactLabel = document.querySelector('.contact-label');
+            const footer = document.querySelector('footer p');
+
+            if (lang === 'ar') {
+                button.textContent = button.dataset.ar || 'أخبرني';
+                contactLabel.textContent = contactLabel.dataset.ar || 'تواصل معنا';
+                footer.textContent = footer.dataset.ar || '© 2025 اسم شركتك. جميع الحقوق محفوظة.';
+            } else {
+                button.textContent = button.dataset.en || 'Notify Me';
+                contactLabel.textContent = contactLabel.dataset.en || 'Get in Touch';
+                footer.textContent = footer.dataset.en || '© 2025 Your Company Name. All rights reserved.';
+            }
+        }
+
+        // Attach event listeners to language buttons
+        languageButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                setLanguage(btn.dataset.lang);
+            });
+        });
+
+        // Handle notify button click
+        function handleNotify() {
+            const email = 'hello@yourcompany.com';
+            alert(currentLanguage === 'ar' 
+                ? 'سيتم إخطارك عند الانتهاء من الموقع' 
+                : 'You will be notified when our website is ready!');
+            // You can also open email client or send to a notification service
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initializeLanguage);
+
+        // Smooth animations on scroll (optional)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                }
+            });
+        });
+
+        observer.observe(document.querySelector('.content'));
+    </script>
+</body>
+</html>
